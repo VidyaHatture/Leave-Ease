@@ -1,0 +1,48 @@
+/* ===== Forms (Shared) ===== */
+.form {
+  max-width: 800px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.days-box {
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.85rem;
+  background: var(--gray-50);
+  font-weight: 700;
+  color: var(--primary);
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.form-group input[type="file"] {
+  padding: 0.5rem;
+  border: 1px dashed var(--gray-300);
+  border-radius: var(--radius);
+  background: var(--gray-50);
+  cursor: pointer;
+}
+
+.form-group input[type="file"]:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

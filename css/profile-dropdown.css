@@ -1,0 +1,192 @@
+/* ===== Profile Dropdown ===== */
+
+/* Avatar button */
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--gray-200);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-avatar:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.profile-avatar.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* Dropdown container */
+.profile-dropdown-wrapper {
+  position: relative;
+}
+
+/* Dropdown panel */
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 300px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+
+  /* Animation */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.profile-dropdown.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Arrow */
+.profile-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 14px;
+  width: 12px;
+  height: 12px;
+  background: var(--white);
+  border-top: 1px solid var(--gray-200);
+  border-left: 1px solid var(--gray-200);
+  transform: rotate(45deg);
+}
+
+/* Header section */
+.profile-dropdown__header {
+  padding: 1.25rem 1.25rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.profile-dropdown__avatar-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.65rem;
+}
+
+.profile-dropdown__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.profile-dropdown__role {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Info list */
+.profile-dropdown__info {
+  padding: 0.75rem 1.25rem;
+  list-style: none;
+  margin: 0;
+}
+
+.profile-dropdown__info li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0;
+  font-size: 0.83rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.profile-dropdown__info li:last-child {
+  border-bottom: none;
+}
+
+.profile-dropdown__info-label {
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.profile-dropdown__info-value {
+  color: var(--gray-900);
+  font-weight: 500;
+  text-align: right;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Footer / logout */
+.profile-dropdown__footer {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.profile-dropdown__logout {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--gray-700);
+  font-size: 0.83rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.profile-dropdown__logout:hover {
+  background: var(--danger-light);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .profile-dropdown {
+    width: 260px;
+    right: -8px;
+  }
+
+  .profile-dropdown__avatar-lg {
+    width: 48px;
+    height: 48px;
+    font-size: 1.15rem;
+  }
+}

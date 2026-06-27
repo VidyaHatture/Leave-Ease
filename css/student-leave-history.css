@@ -1,0 +1,73 @@
+/* ===== Student Leave History Module Styles ===== */
+
+/* Filter action buttons row */
+.slh-filter-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* Results section header */
+.slh-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.slh-results-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+/* Badge: leave days */
+.slh-days-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Badge: times applied count */
+.slh-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--warning-light);
+  color: var(--warning);
+  padding: 0 0.4rem;
+}
+
+/* Result card container spacing */
+#slhResultContainer {
+  margin-top: 0;
+}
+
+/* Make the table scroll horizontally on small screens */
+#slhResultContainer .table-wrapper {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .slh-filter-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .slh-filter-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

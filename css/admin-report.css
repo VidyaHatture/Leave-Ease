@@ -1,0 +1,69 @@
+/* ===== Admin Report Styles (Student Leave Report, Calendar, etc.) ===== */
+
+/* Present / Absent badges (Attendance tables) */
+.badge--present {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.badge--absent {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+/* Calendar View */
+.calendar-header {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--gray-900);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-width: 400px;
+}
+
+.calendar-day-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-align: center;
+  padding: 0.35rem;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  background: var(--gray-50);
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+}
+
+.calendar-day--empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.calendar-day--leave {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .calendar-grid {
+    max-width: 100%;
+  }
+
+  .calendar-day {
+    font-size: 0.75rem;
+  }
+}
